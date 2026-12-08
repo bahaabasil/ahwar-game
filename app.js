@@ -359,15 +359,15 @@ async function share() {
 function topbar(extra = '') { return `<div class="topbar"><span id="conn" class="conn ${connState}"></span><b class="roomcode" dir="ltr">${esc(App.room)}</b>${extra}<span class="sp"></span><button class="icon" id="tbRules" title="القواعد">📖</button><button class="icon" id="tbMenu" title="القائمة">☰</button></div>`; }
 function bindTop() {
   $('#tbRules').onclick = rulesModal;
-  $('#tbMenu').onclick = () => modal(`<h3>القائمة</h3>
+  $('#tbMenu').onclick = () => {
+    modal(`<h3>القائمة</h3>
     <button class="wide" id="mShare">🔗 شارك رابط الغرفة</button>
     ${App.mode === 'host' ? '<button class="wide danger" id="mClose">سدّ الغرفة (تنتهي اللعبة للكل)</button>' : '<button class="wide" id="mLeave">اطلع للرئيسية</button>'}
     <button class="wide" onclick="closeModal()">رجوع</button>`);
-  setTimeout(() => {
-    const s = $('#mShare'); if (s) s.onclick = () => { closeModal(); share(); };
+    $('#mShare').onclick = () => { closeModal(); share(); };
     const c = $('#mClose'); if (c) c.onclick = () => ask('متأكد؟ اللعبة تنتهي للكل.', 'إي، سدّ الغرفة', hostCloseRoom);
-    const l = $('#mLeave'); if (l) l.onclick = () => (location.href = location.pathname);
-  });
+    const l = $('#mLeave'); if (l) l.onclick = () => ask('تطلع من الغرفة؟ تكدر ترجع بنفس الرابط.', 'إي، اطلع', () => (location.href = location.pathname));
+  };
 }
 
 function renderLobby(S, V) {
